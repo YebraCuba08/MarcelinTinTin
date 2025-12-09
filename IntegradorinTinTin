@@ -1,0 +1,37 @@
+a="a"
+personajes=[]
+nombres=[]
+while a=="a":
+    print("Agregar jugador(1)")
+    print("Mostrar jugadores(2)")
+    print("Salir, solo si registro jugadores(3)")
+    opcion=input("Qué hacer:")
+    if opcion=="1":
+        personaje={}
+        nombre=input("Nombre:")
+        if nombre in nombres:
+            print("Jugador ya existente")
+        else:
+            personaje["nombre"]=nombre
+            nombres.append(nombre)
+            rol=input("Rol, atacante, soporte o tanque:")
+            personaje["rol"]=rol
+            personaje["nivel"]=1
+            personaje["puntos"]=0
+            personajes.append(personaje)
+    elif opcion=="2":
+        for b in personajes:
+            print(b.get("nombre"), "-", b.get("rol"), "-", b.get("nivel"))
+    elif opcion=="3":
+        mayor=0
+        for b in personajes:
+            if b.get("puntos")>=mayor:
+                mayor=b.get("puntos")
+                maxjugador=b.get("nombre")
+        print("Jugador con mas puntos:"+maxjugador)
+        total=0
+        for b in personajes:
+            total+=b.get("nivel")
+        print("El promedio de nivel es", total/len(nombres))
+        a="c"
+        
